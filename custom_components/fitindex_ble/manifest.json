@@ -1,0 +1,27 @@
+{
+  "domain": "fitindex_ble",
+  "name": "FITINDEX BLE Scale",
+  "bluetooth": [
+    {
+      "connectable": false,
+      "manufacturer_id": 65535,
+      "manufacturer_data_start": [
+        170,
+        187
+      ]
+    }
+  ],
+  "codeowners": [
+    "@lanrat"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/lanrat/fitindex_ble",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/lanrat/fitindex_ble/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
