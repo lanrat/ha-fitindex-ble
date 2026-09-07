@@ -1,4 +1,4 @@
-"""Constants for the FITINDEX BLE integration."""
+"""Constants for the FitIndex BLE integration."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Advertisement handling for the FITINDEX BLE Scale.
+"""Advertisement handling for the FitIndex BLE Scale.
 
 Home Assistant splits this into two stages:
 

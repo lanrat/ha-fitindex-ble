@@ -1,4 +1,4 @@
-"""Parser for the FITINDEX/QN "AABB" broadcast advertisement.
+"""Parser for the FitIndex/QN "AABB" broadcast advertisement.
 
 Pure functions over the advertisement bytes; no Home Assistant imports, so this
 can be unit tested on its own.
@@ -33,7 +33,7 @@ _MIN_LENGTH: Final = 19
 _STATUS_IDX: Final = 15
 # Two encodings seen in the wild for "measurement settled".
 _FLAG_STABLE_BIT: Final = 0x20  # ES-CS20M variant
-_FLAG_STABLE_BIT_ALT: Final = 0x01  # FITINDEX FT-26R / FT-30D
+_FLAG_STABLE_BIT_ALT: Final = 0x01  # FitIndex FT-26R / FT-30D
 
 _WEIGHT_IDX: Final = 17
 
@@ -60,7 +60,7 @@ def _mac_to_bytes(address: str) -> bytes | None:
 
 
 def is_fitindex_payload(payload: bytes, address: str) -> bool:
-    """Whether this manufacturer payload really comes from a FITINDEX scale.
+    """Whether this manufacturer payload really comes from a FitIndex scale.
 
     Company id 0xFFFF is the Bluetooth SIG reserved value and is used by plenty
     of unrelated devices, so identification rests on two further checks: the

@@ -9,13 +9,13 @@
         "data": {
           "address": "Device"
         },
-        "description": "Pick your FITINDEX scale. If it is not listed, step on it so it starts advertising and try again."
+        "description": "Pick your FitIndex scale. If it is not listed, step on it so it starts advertising and try again."
       }
     },
     "abort": {
       "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
-      "no_devices_found": "No FITINDEX scale found. Step on the scale so it starts broadcasting, then try again.",
-      "not_supported": "This device is not a supported FITINDEX scale."
+      "no_devices_found": "No FitIndex scale found. Step on the scale so it starts broadcasting, then try again.",
+      "not_supported": "This device is not a supported FitIndex scale."
     }
   },
   "entity": {

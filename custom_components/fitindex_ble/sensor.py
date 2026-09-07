@@ -1,4 +1,4 @@
-"""Sensors for the FITINDEX BLE Scale."""
+"""Sensors for the FitIndex BLE Scale."""
 
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ _RSSI_KEY = PassiveBluetoothEntityKey(key="rssi", device_id=None)
 
 WEIGHT_DESCRIPTION = SensorEntityDescription(
     key="weight",
+    translation_key="weight",
     device_class=SensorDeviceClass.WEIGHT,
     native_unit_of_measurement=UnitOfMass.KILOGRAMS,
     # MEASUREMENT rather than TOTAL: each weigh-in is a point sample, so
@@ -48,6 +49,7 @@ WEIGHT_DESCRIPTION = SensorEntityDescription(
 
 RSSI_DESCRIPTION = SensorEntityDescription(
     key="rssi",
+    translation_key="rssi",
     device_class=SensorDeviceClass.SIGNAL_STRENGTH,
     native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     state_class=SensorStateClass.MEASUREMENT,
@@ -62,30 +64,27 @@ DESCRIPTIONS = {
     _RSSI_KEY: RSSI_DESCRIPTION,
 }
 
+# Static: the scale reports no name, model or firmware of its own, so there is
+# nothing here that has to wait for an advertisement to arrive.
+DEVICE_INFO = DeviceInfo(manufacturer="FitIndex", model="FT-26R")
+
 
 def sensor_update_to_bluetooth_data_update(
     update: FitindexUpdate,
 ) -> PassiveBluetoothDataUpdate[float | int | None]:
     """Convert scale state into entity data."""
     _LOGGER.debug(
-        "FITINDEX update: weight=%s kg rssi=%s", update.weight_kg, update.rssi
+        "FitIndex update: weight=%s kg rssi=%s", update.weight_kg, update.rssi
     )
     return PassiveBluetoothDataUpdate(
         # Maps to DeviceInfo, not a bare name: the base entity merges this with
         # the identifiers it builds, so a string here fails the merge.
-        devices={
-            None: DeviceInfo(
-                manufacturer="FITINDEX",
-                model="FT-26R",
-                name=update.name,
-            )
-        },
+        devices={None: DEVICE_INFO},
         entity_descriptions=DESCRIPTIONS,
         entity_data={
             _WEIGHT_KEY: update.weight_kg,
             _RSSI_KEY: update.rssi,
         },
-        entity_names={_WEIGHT_KEY: "Weight", _RSSI_KEY: "Signal strength"},
     )
 
 
@@ -103,10 +102,30 @@ async def async_setup_entry(
             sensor_update_to_bluetooth_data_update, entry.entry_id
         )
     )
-    entry.async_on_unload(
-        processor.async_add_entities_listener(FitindexSensor, async_add_entities)
-    )
+
+    # Register first: this is what initialises the processor's devices,
+    # entity_data and entity_names attributes, which the entities below read.
     entry.async_on_unload(coordinator.async_register_processor(processor))
+
+    # Seed the device info so the entities have it before any advertisement.
+    processor.devices[None] = DEVICE_INFO
+
+    # Create both entities up front rather than waiting for an advertisement.
+    #
+    # The usual passive-Bluetooth pattern (async_add_entities_listener) only
+    # creates an entity when data first arrives. That is fine for a sensor that
+    # broadcasts continuously, but this scale advertises only while somebody is
+    # standing on it -- seconds a day. After a restart the entity would be in
+    # the registry with nothing providing it, so Home Assistant marks it
+    # "restored" and the UI warns that the entity is no longer provided by the
+    # integration, which reads as though the device had been removed.
+    #
+    # Creating them here means they exist from setup, show their restored value
+    # immediately, and simply update when the next weigh-in happens.
+    async_add_entities(
+        FitindexSensor(processor, entity_key, description)
+        for entity_key, description in DESCRIPTIONS.items()
+    )
 
 
 class FitindexSensor(
@@ -123,6 +142,10 @@ class FitindexSensor(
     standing on it, so nothing arrives to repopulate the value. Core's
     eufylife_ble scale sensors restore for the same reason.
     """
+
+    # Names come from strings.json via translation_key, which works from setup
+    # time; processor.entity_names is empty until the first advertisement.
+    _attr_has_entity_name = True
 
     _restored_value: float | int | None = None
 

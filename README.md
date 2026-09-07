@@ -1,9 +1,9 @@
-# FITINDEX BLE Scale
+# FitIndex BLE Scale
 
-Home Assistant integration for FITINDEX Bluetooth bathroom scales that broadcast
+Home Assistant integration for FitIndex Bluetooth bathroom scales that broadcast
 their weight, with no cloud account and no vendor app.
 
-Developed and tested against a **FITINDEX FT-26R-W**.
+Developed and tested against a **FitIndex FT-26R-W**.
 
 ## What it does
 
@@ -38,7 +38,7 @@ settling are deliberately ignored; only the final, stable value is published.
 
 1. HACS → ⋮ → **Custom repositories**
 2. Add `https://github.com/lanrat/fitindex_ble` as an **Integration**
-3. Install **FITINDEX BLE Scale**, then restart Home Assistant
+3. Install **FitIndex BLE Scale**, then restart Home Assistant
 
 ### Manual
 
@@ -48,9 +48,9 @@ directory and restart.
 ## Setup
 
 Step on the scale so it starts broadcasting. Home Assistant should discover it
-within a few seconds — **Settings → Devices & Services** will show a *FITINDEX
+within a few seconds — **Settings → Devices & Services** will show a *FitIndex
 Scale* ready to configure. If it does not appear, add it manually with
-**+ Add Integration → FITINDEX BLE Scale** while the scale is awake.
+**+ Add Integration → FitIndex BLE Scale** while the scale is awake.
 
 The weight sensor appears after the first completed weigh-in.
 
@@ -116,6 +116,6 @@ Protocol decoded from advertisements captured from a physical FT-26R-W.
 
 ---
 
-FITINDEX is a trademark of its respective owner. This project is not affiliated
-with, endorsed by, or supported by FITINDEX; the logo is included only to
+FitIndex is a trademark of its respective owner. This project is not affiliated
+with, endorsed by, or supported by FitIndex; the logo is included only to
 identify which devices the integration works with.

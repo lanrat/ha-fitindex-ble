@@ -1,4 +1,4 @@
-"""The FITINDEX BLE Scale integration.
+"""The FitIndex BLE Scale integration.
 
 The scale is non-connectable: it broadcasts its weight and nothing else, so the
 integration never opens a GATT connection. It listens to advertisements through
@@ -27,7 +27,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up FITINDEX BLE Scale from a config entry."""
+    """Set up FitIndex BLE Scale from a config entry."""
     address = entry.unique_id
     assert address is not None
 

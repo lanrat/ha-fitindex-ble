@@ -1,4 +1,4 @@
-"""Config flow for the FITINDEX BLE Scale integration."""
+"""Config flow for the FitIndex BLE Scale integration."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .protocol import is_fitindex_payload
 
 
 def _is_supported(discovery_info: BluetoothServiceInfoBleak) -> bool:
-    """Whether this advertisement really is a FITINDEX scale."""
+    """Whether this advertisement really is a FitIndex scale."""
     payload = discovery_info.manufacturer_data.get(COMPANY_ID)
     if payload is None:
         return False
@@ -28,11 +28,11 @@ def _title(discovery_info: BluetoothServiceInfoBleak) -> str:
     """Human-readable name; the scale advertises no local name of its own."""
     if discovery_info.name and discovery_info.name != discovery_info.address:
         return discovery_info.name
-    return f"FITINDEX Scale {discovery_info.address}"
+    return f"FitIndex Scale {discovery_info.address}"
 
 
 class FitindexConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle a config flow for FITINDEX BLE Scale."""
+    """Handle a config flow for FitIndex BLE Scale."""
 
     VERSION = 1
 
