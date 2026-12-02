@@ -11,6 +11,9 @@
       ]
     }
   ],
+  "categories": [
+    "health_wellbeing"
+  ],
   "codeowners": [
     "@lanrat"
   ],
@@ -18,10 +21,10 @@
   "dependencies": [
     "bluetooth_adapters"
   ],
-  "documentation": "https://github.com/lanrat/fitindex_ble",
+  "documentation": "https://github.com/lanrat/ha-fitindex-ble",
   "integration_type": "device",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/lanrat/fitindex_ble/issues",
+  "issue_tracker": "https://github.com/lanrat/ha-fitindex-ble/issues",
   "requirements": [],
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

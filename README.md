@@ -32,19 +32,25 @@ indicator on the scale's own display is the only signal.
 **One measurement per weigh-in.** Intermediate readings while you are still
 settling are deliberately ignored; only the final, stable value is published.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### HACS
 
-1. HACS → ⋮ → **Custom repositories**
-2. Add `https://github.com/lanrat/fitindex_ble` as an **Integration**
-3. Install **FitIndex BLE Scale**, then restart Home Assistant
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=lanrat&repository=ha-fitindex-ble&category=integration)
+
+1. Click the badge above, or search HACS for **FitIndex BLE Scale**
+2. Install it, then restart Home Assistant
+
+If it is not listed yet, add `https://github.com/lanrat/ha-fitindex-ble` under
+HACS → ⋮ → **Custom repositories** as an **Integration** first.
 
 ### Manual
 
 Copy `custom_components/fitindex_ble/` into your Home Assistant `config/custom_components/`
 directory and restart.
 
+<!-- ha-marketplace:exclude-end -->
 ## Setup
 
 Step on the scale so it starts broadcasting. Home Assistant should discover it

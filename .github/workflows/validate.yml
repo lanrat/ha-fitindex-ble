@@ -16,9 +16,6 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Skipped: brands only applies to integrations shipped in HA core,
-          # and this one carries its own icon under custom_components/.
-          ignore: brands
 
   hassfest:
     name: Hassfest

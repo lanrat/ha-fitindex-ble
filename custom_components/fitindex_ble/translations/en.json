@@ -13,7 +13,7 @@
       }
     },
     "abort": {
-      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "already_configured": "Device is already configured",
       "no_devices_found": "No FitIndex scale found. Step on the scale so it starts broadcasting, then try again.",
       "not_supported": "This device is not a supported FitIndex scale."
     }

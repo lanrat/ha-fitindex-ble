@@ -8,7 +8,6 @@ from homeassistant.components.bluetooth.passive_update_processor import (
     PassiveBluetoothDataProcessor,
     PassiveBluetoothDataUpdate,
     PassiveBluetoothEntityKey,
-    PassiveBluetoothProcessorCoordinator,
     PassiveBluetoothProcessorEntity,
 )
 from homeassistant.components.sensor import (
@@ -17,7 +16,6 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
@@ -27,7 +25,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN
+from . import FitindexConfigEntry
 from .device import FitindexUpdate
 
 _LOGGER = logging.getLogger(__name__)
@@ -90,13 +88,11 @@ def sensor_update_to_bluetooth_data_update(
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: FitindexConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the scale's sensors."""
-    coordinator: PassiveBluetoothProcessorCoordinator[FitindexUpdate] = hass.data[
-        DOMAIN
-    ][entry.entry_id]
+    coordinator = entry.runtime_data
     processor: PassiveBluetoothDataProcessor[float | int | None, FitindexUpdate] = (
         PassiveBluetoothDataProcessor(
             sensor_update_to_bluetooth_data_update, entry.entry_id
