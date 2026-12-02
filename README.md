@@ -58,7 +58,8 @@ within a few seconds — **Settings → Devices & Services** will show a *FitInd
 Scale* ready to configure. If it does not appear, add it manually with
 **+ Add Integration → FitIndex BLE Scale** while the scale is awake.
 
-The weight sensor appears after the first completed weigh-in.
+The sensors are created as soon as the scale is added. Weight reads
+*unavailable* until the first completed weigh-in.
 
 ### Enabling signal strength
 

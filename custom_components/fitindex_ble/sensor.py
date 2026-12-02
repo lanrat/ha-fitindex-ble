@@ -139,7 +139,7 @@ class FitindexSensor(
     eufylife_ble scale sensors restore for the same reason.
     """
 
-    # Names come from strings.json via translation_key, which works from setup
+    # Names come from translations/en.json via translation_key, which works from setup
     # time; processor.entity_names is empty until the first advertisement.
     _attr_has_entity_name = True
 
